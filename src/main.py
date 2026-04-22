@@ -4,6 +4,7 @@ import sys
 import scrape
 import strengths
 import search
+import score
 
 def main(pdf_path):
     # Phase 1: Parse Resume PDF
@@ -50,8 +51,18 @@ def main(pdf_path):
         ]})
 
     search_content = search_result["messages"][-1].content
-    print(search_content)
 
+    # Phase 5: Score the Jobs
+    score_result = score.score_agent.invoke(
+        {"messages": [
+            {
+                "role": "user",
+                "content": search_content
+            }
+        ]})
+    
+    score_content = score_result["messages"][-1].content
+    print(score_content)
 
 def parsepdf(path):
     reader = PdfReader(path)
