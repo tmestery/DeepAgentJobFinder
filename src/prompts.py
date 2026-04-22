@@ -55,7 +55,16 @@ Return ONLY a JSON array of search query objects in this format:
   {{
     "query": "search string to use on job board",
     "target_title": "the job title this maps to",
-    "seniority": "junior | mid | senior"
+    "title": "exact job title from the posting",
+    "company": "company name",
+    "source": "linkedin | indeed | glassdoor | company_website | other",
+    "url": "direct link to the job posting",
+    "location": "city, state or Remote",
+    "description": "2-3 sentence summary of the role",
+    "required_skills": ["skill1", "skill2"],
+    "preferred_skills": ["skill1", "skill2"],
+    "seniority": "junior | mid | senior",
+    "salary_range": "range if listed, otherwise null"
   }}
 ]
 """
