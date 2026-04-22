@@ -4,9 +4,13 @@ Deep Agents to find jobs that fit your resume!
 
 ## Pipeline
 
-## Installation
-
-## Execution
+## Installation + Execution
+1. Create a virtual enviornment (mac): 
+```python3 -m venv .venv```
+2. Activate the virtual enviornment (mac):
+```source .venv/bin/activate```
+3. Install requirements from text file:
+```pip install -r requirements.txt```
 
 ## License
 

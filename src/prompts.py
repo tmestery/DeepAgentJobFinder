@@ -11,9 +11,6 @@ Focus on:
 
 Return ONLY a JSON array of keyword strings. No explanation, no preamble.
 Example: ["Python", "AWS", "Docker", "REST APIs", "Agile"]
-
-Resume text:
-{resume_text}
 """
 
 strengths_prompt = """
