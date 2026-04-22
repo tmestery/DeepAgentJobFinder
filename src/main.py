@@ -3,6 +3,7 @@ import os
 import sys
 import scrape
 import strengths
+import search
 
 def main(pdf_path):
     # Phase 1: Parse Resume PDF
@@ -38,7 +39,18 @@ def main(pdf_path):
 
     strengths_content = strength_result["messages"][-1].content
 
-    print(strengths_content)
+    # Phase 4: Search the Web for Relevant Jobs
+    print("Initiating Search Agent")
+    search_result = search.search_agent.invoke(
+        {"messages": [
+            {
+                "role": "user",
+                "content": strengths_content
+            }
+        ]})
+
+    search_content = search_result["messages"][-1].content
+    print(search_content)
 
 
 def parsepdf(path):

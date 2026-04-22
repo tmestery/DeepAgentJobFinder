@@ -44,6 +44,12 @@ For each query, think about:
 - Seniority levels to target (junior, mid, senior)
 - Remote vs on-site considerations
 
+You have access to an internet search tool as your primary means of gathering information.
+
+## `internet_search`
+
+Use this to run an internet search for a given query. You can specify the max number of results to return, the topic, and whether raw content should be included.
+
 Return ONLY a JSON array of search query objects in this format:
 [
   {{
