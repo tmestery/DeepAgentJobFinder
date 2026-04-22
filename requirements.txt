@@ -1,3 +1,5 @@
 pypdf               # for pdf parsing
 deepagents          # deep agents
 langchain-ollama    # langchain
+tavily-python       # tavily for web search
+dotenv              # env var
