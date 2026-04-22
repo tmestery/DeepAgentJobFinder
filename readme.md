@@ -11,6 +11,8 @@ Deep Agents to find jobs that fit your resume!
 ```source .venv/bin/activate```
 3. Install requirements from text file:
 ```pip install -r requirements.txt```
+4. Execute Pipeline (mac):
+```python3 src/main.py <resume_pdf>```
 
 ## License
 
