@@ -2,8 +2,10 @@ from pypdf import PdfReader
 import os
 import sys
 import scrape
+import strengths
 
 def main(pdf_path):
+    # Phase 1: Parse Resume PDF
     print("Parsing PDF")
     if os.path.exists(pdf_path) == False:
         print("Error: The file " + pdf_path + " doesn't exist. Make sure you're writing the full file path.")
@@ -12,8 +14,9 @@ def main(pdf_path):
     resume_text = parsepdf(pdf_path)
     print("PDF Successfully Parsed")
 
+    # Phase 2: Scrape Resume
     print("Initiating Scraper Agent")
-    result = scrape.scrape_agent.invoke(
+    scrape_result = scrape.scrape_agent.invoke(
         {"messages": [
             {
                 "role": "user",
@@ -21,7 +24,22 @@ def main(pdf_path):
             }
         ]})
 
-    print(result["messages"][-1].content)
+    scrape_content = scrape_result["messages"][-1].content
+
+    # Phase 3: Determine Strengths and Relevant Job Titles
+    print("Initiating Strengths Agent")
+    strength_result = strengths.strength_agent.invoke(
+        {"messages": [
+            {
+                "role": "user",
+                "content": scrape_content
+            }
+        ]})
+
+    strengths_content = strength_result["messages"][-1].content
+
+    print(strengths_content)
+
 
 def parsepdf(path):
     reader = PdfReader(path)

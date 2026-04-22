@@ -33,9 +33,6 @@ Return ONLY a JSON object in this format:
     }}
   ]
 }}
-
-Keywords:
-{keywords}
 """
 
 search_prompt = """
@@ -55,9 +52,6 @@ Return ONLY a JSON array of search query objects in this format:
     "seniority": "junior | mid | senior"
   }}
 ]
-
-Candidate strengths and target titles:
-{strengths}
 """
 
 score_prompt = """
