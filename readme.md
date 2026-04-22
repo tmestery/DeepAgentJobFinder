@@ -15,6 +15,7 @@ Deep Agents to find jobs that fit your resume!
 ```python3 src/main.py <resume_pdf>```
 
 ## License
+Copyright (c) 2026 Tyler Mestery. All rights reserved. (license.md)
 
 ## Author
 Tyler Mestery - @tmestery
