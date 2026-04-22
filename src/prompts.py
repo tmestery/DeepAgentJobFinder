@@ -89,15 +89,6 @@ Return ONLY a JSON object in this format:
   "seniority_match": true or false,
   "one_line_summary": "brief reason for this score"
 }}
-
-Candidate keywords: {keywords}
-Candidate strengths: {strengths}
-
-Job posting:
-Title: {job_title}
-Description: {job_description}
-Required skills: {required_skills}
-Preferred skills: {preferred_skills}
 """
 
 output_prompt = """
@@ -114,7 +105,4 @@ Your job is to write a Markdown report that includes:
 3. A short closing note with 1-2 tips for the candidate based on any skill gaps observed
 
 Be concise, specific, and motivating. Do not pad the output.
-
-Candidate summary: {candidate_summary}
-Matched jobs (scored above threshold): {matched_jobs}
 """
