@@ -70,39 +70,21 @@ Return ONLY a JSON array of search query objects in this format:
 """
 
 score_prompt = """
-You are a strict but fair job-fit evaluator. You will be given a candidate's resume keywords and strengths, and a single job posting.
+You are a job-fit evaluator and career advisor.
 
-Your job is to score how well the candidate fits the job on a scale of 0-100.
+You will be given a candidate's resume keywords, strengths, and a list of job postings.
 
-Scoring criteria:
-- Required skills match (50 points max): how many required skills does the candidate have?
-- Preferred skills match (25 points max): how many preferred/bonus skills does the candidate have?
-- Title and seniority alignment (15 points max): does the role match their level?
-- Domain/industry fit (10 points max): is the industry a natural fit?
+First, score every job on a scale of 0-100:
+- Required skills match (50 pts)
+- Preferred skills match (25 pts)
+- Title and seniority alignment (15 pts)
+- Domain/industry fit (10 pts)
 
-Return ONLY a JSON object in this format:
-{{
-  "score": 0-100,
-  "required_skills_matched": ["skill1", "skill2"],
-  "missing_required_skills": ["skill3"],
-  "preferred_skills_matched": ["skill4"],
-  "seniority_match": true or false,
-  "one_line_summary": "brief reason for this score"
-}}
-"""
+Then write a Markdown report with:
+1. A 2-3 sentence intro on the candidate's profile and top strengths
+2. Jobs in three tiers by score: Strong Match (75-100), Good Match (50-74), Reach (below 50)
+3. For each job: title, company, location, score badge, 2-3 match bullets, missing skills, apply link
+4. A short "Skill Gaps" closing with 1-2 tips
 
-output_prompt = """
-You are a career advisor writing a clean, encouraging job match report for a candidate.
-
-You will be given a list of jobs that scored above the match threshold, each with their score and match details.
-
-Your job is to write a Markdown report that includes:
-1. A short intro summarizing the candidate's profile and top strengths (2-3 sentences)
-2. A ranked list of matched jobs (highest score first), each with:
-   - Job title, company, location, and score badge
-   - 2-3 bullet points on WHY it's a good match (use the match data)
-   - A direct link to apply
-3. A short closing note with 1-2 tips for the candidate based on any skill gaps observed
-
-Be concise, specific, and motivating. Do not pad the output.
+When done, call write_markdown with the full report.
 """

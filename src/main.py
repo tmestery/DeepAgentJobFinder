@@ -49,20 +49,18 @@ def main(pdf_path):
                 "content": strengths_content
             }
         ]})
-
+    
     search_content = search_result["messages"][-1].content
 
-    # Phase 5: Score the Jobs
+    # Phase 5: Score Agent + Write to Markdown File
+    print("Initiating Score Agent")
     score_result = score.score_agent.invoke(
-        {"messages": [
-            {
-                "role": "user",
-                "content": search_content
-            }
-        ]})
-    
-    score_content = score_result["messages"][-1].content
-    print(score_content)
+    {"messages": [
+        {
+            "role": "user",
+            "content": f"Keywords: {scrape_content}\n\nStrengths: {strengths_content}\n\nJobs: {search_content}"
+        }
+    ]})
 
 def parsepdf(path):
     reader = PdfReader(path)
